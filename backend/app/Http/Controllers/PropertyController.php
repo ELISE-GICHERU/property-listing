@@ -7,10 +7,9 @@ use Illuminate\Http\Request;
 
 class PropertyController extends Controller
 {
-    // GET /api/properties (list all + optional filters)
     public function index(Request $request)
     {
-        $query = Property::query();
+        $query = Property::with('user:id,name,email');
 
         if ($request->filled('location')) {
             $query->where('location', 'like', '%' . $request->location . '%');
@@ -27,7 +26,6 @@ class PropertyController extends Controller
         return response()->json($query->latest()->get());
     }
 
-    // POST /api/properties (create a new listing)
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -44,7 +42,7 @@ class PropertyController extends Controller
             'status'      => 'in:available,occupied,sold',
         ]);
 
-        $property = Property::create($validated);
+        $property = $request->user()->properties()->create($validated);
 
         return response()->json([
             'message'  => 'Property created successfully',
@@ -52,15 +50,17 @@ class PropertyController extends Controller
         ], 201);
     }
 
-    // GET /api/properties/{id} (view single property)
     public function show(Property $property)
     {
-        return response()->json($property);
+        return response()->json($property->load('user:id,name,email'));
     }
 
-    // PUT/PATCH /api/properties/{id} (update property)
     public function update(Request $request, Property $property)
     {
+        if ($property->user_id !== $request->user()->id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
         $validated = $request->validate([
             'title'       => 'sometimes|required|string|max:255',
             'description' => 'nullable|string',
@@ -82,9 +82,13 @@ class PropertyController extends Controller
             'property' => $property,
         ]);
     }
-    // DELETE /api/properties/{id} (delete property)
-    public function destroy(Property $property)
+
+    public function destroy(Request $request, Property $property)
     {
+        if ($property->user_id !== $request->user()->id) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
         $property->delete();
 
         return response()->json([
