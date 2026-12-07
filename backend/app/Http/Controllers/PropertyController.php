@@ -9,7 +9,7 @@ class PropertyController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Property::with('user:id,name,email');
+        $query = Property::with(['user:id,name,email', 'images']);
 
         if ($request->filled('location')) {
             $query->where('location', 'like', '%' . $request->location . '%');
@@ -40,19 +40,28 @@ class PropertyController extends Controller
             'bedrooms'    => 'integer|min:0',
             'bathrooms'   => 'integer|min:0',
             'status'      => 'in:available,occupied,sold',
+            'images'      => 'nullable|array',
+            'images.*'    => 'image|mimes:jpeg,png,jpg,webp|max:4096',
         ]);
 
         $property = $request->user()->properties()->create($validated);
 
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('properties', 'public');
+                $property->images()->create(['image_path' => $path]);
+            }
+        }
+
         return response()->json([
             'message'  => 'Property created successfully',
-            'property' => $property,
+            'property' => $property->load('images'),
         ], 201);
     }
 
     public function show(Property $property)
     {
-        return response()->json($property->load('user:id,name,email'));
+        return response()->json($property->load(['user:id,name,email', 'images']));
     }
 
     public function update(Request $request, Property $property)
@@ -79,7 +88,7 @@ class PropertyController extends Controller
 
         return response()->json([
             'message'  => 'Property updated successfully',
-            'property' => $property,
+            'property' => $property->load('images'),
         ]);
     }
 
