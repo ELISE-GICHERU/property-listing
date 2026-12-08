@@ -1,0 +1,76 @@
+@extends('layouts.app')
+
+@section('content')
+<a href="{{ route('properties.mine') }}" class="details-link" style="display:inline-block; margin-bottom:16px;">← Back to My Properties</a>
+
+<div class="form-box">
+    <h1>Edit Property</h1>
+    <p class="subtitle">Update your listing details, status, or add more photos.</p>
+
+    <form action="{{ route('properties.update', $property) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
+
+        <div class="form-group">
+            <label>Property Title</label>
+            <input type="text" name="title" value="{{ old('title', $property->title) }}" required>
+        </div>
+        <div class="form-row form-group">
+            <div>
+                <label>Price (KES)</label>
+                <input type="number" name="price" value="{{ old('price', $property->price) }}" required>
+            </div>
+            <div>
+                <label>Location</label>
+                <input type="text" name="location" value="{{ old('location', $property->location) }}" required>
+            </div>
+        </div>
+        <div class="form-row form-group">
+            <div>
+                <label>Listing Type</label>
+                <select name="type">
+                    <option value="rent" {{ $property->type == 'rent' ? 'selected' : '' }}>For Rent</option>
+                    <option value="sale" {{ $property->type == 'sale' ? 'selected' : '' }}>For Sale</option>
+                </select>
+            </div>
+            <div>
+                <label>Status</label>
+                <select name="status">
+                    <option value="available" {{ $property->status == 'available' ? 'selected' : '' }}>Available</option>
+                    <option value="occupied" {{ $property->status == 'occupied' ? 'selected' : '' }}>Occupied</option>
+                    <option value="sold" {{ $property->status == 'sold' ? 'selected' : '' }}>Sold</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Category</label>
+            <select name="category">
+                <option value="apartment" {{ $property->category == 'apartment' ? 'selected' : '' }}>Apartment</option>
+                <option value="bedsitter" {{ $property->category == 'bedsitter' ? 'selected' : '' }}>Bedsitter</option>
+                <option value="1-bedroom" {{ $property->category == '1-bedroom' ? 'selected' : '' }}>1-Bedroom</option>
+                <option value="house" {{ $property->category == 'house' ? 'selected' : '' }}>House</option>
+                <option value="land" {{ $property->category == 'land' ? 'selected' : '' }}>Land</option>
+            </select>
+        </div>
+        <div class="form-row form-group">
+            <div>
+                <label>Bedrooms</label>
+                <input type="number" name="bedrooms" value="{{ old('bedrooms', $property->bedrooms) }}" min="0">
+            </div>
+            <div>
+                <label>Bathrooms</label>
+                <input type="number" name="bathrooms" value="{{ old('bathrooms', $property->bathrooms) }}" min="0">
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description" rows="3">{{ old('description', $property->description) }}</textarea>
+        </div>
+        <div class="form-group">
+            <label>Add More Photos (Optional)</label>
+            <input type="file" name="images[]" multiple accept="image/*">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">Save Changes</button>
+    </form>
+</div>
+@endsection

@@ -13,6 +13,10 @@ Route::post('/register', [WebPropertyController::class, 'register']);
 Route::post('/logout', [WebPropertyController::class, 'logout'])->name('logout');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/my-properties', [WebPropertyController::class, 'myProperties'])->name('properties.mine');
     Route::get('/post-property', [WebPropertyController::class, 'create'])->name('properties.create');
     Route::post('/post-property', [WebPropertyController::class, 'store'])->name('properties.store');
+    Route::get('/properties/{property}/edit', [WebPropertyController::class, 'edit'])->name('properties.edit');
+    Route::put('/properties/{property}', [WebPropertyController::class, 'update'])->name('properties.update');
+    Route::delete('/properties/{property}', [WebPropertyController::class, 'destroy'])->name('properties.destroy');
 });

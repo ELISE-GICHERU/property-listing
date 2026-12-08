@@ -31,6 +31,12 @@ class WebPropertyController extends Controller
         return view('properties.index', compact('properties'));
     }
 
+    public function myProperties(Request $request)
+    {
+        $properties = $request->user()->properties()->with('images')->latest()->get();
+        return view('properties.mine', compact('properties'));
+    }
+
     public function show(Property $property)
     {
         $property->load(['user', 'images']);
@@ -66,7 +72,51 @@ class WebPropertyController extends Controller
             }
         }
 
-        return redirect()->route('home')->with('success', 'Property listed successfully!');
+        return redirect()->route('properties.mine')->with('success', 'Property listed successfully!');
+    }
+
+    public function edit(Request $request, Property $property)
+    {
+        abort_if($property->user_id !== $request->user()->id, 403);
+        return view('properties.edit', compact('property'));
+    }
+
+    public function update(Request $request, Property $property)
+    {
+        abort_if($property->user_id !== $request->user()->id, 403);
+
+        $validated = $request->validate([
+            'title'       => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'price'       => 'required|numeric|min:0',
+            'location'    => 'required|string|max:255',
+            'type'        => 'required|in:rent,sale',
+            'category'    => 'required|string|max:100',
+            'bedrooms'    => 'required|integer|min:0',
+            'bathrooms'   => 'required|integer|min:0',
+            'status'      => 'required|in:available,occupied,sold',
+            'images'      => 'nullable|array',
+            'images.*'    => 'image|mimes:jpeg,png,jpg,webp|max:4096',
+        ]);
+
+        $property->update($validated);
+
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('properties', 'public');
+                $property->images()->create(['image_path' => $path]);
+            }
+        }
+
+        return redirect()->route('properties.mine')->with('success', 'Property updated successfully!');
+    }
+
+    public function destroy(Request $request, Property $property)
+    {
+        abort_if($property->user_id !== $request->user()->id, 403);
+        $property->delete();
+
+        return redirect()->route('properties.mine')->with('success', 'Property deleted.');
     }
 
     public function showLogin()
@@ -83,7 +133,7 @@ class WebPropertyController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->route('home');
+            return redirect()->route('properties.mine');
         }
 
         return back()->withErrors(['email' => 'Invalid email or password.']);
@@ -110,7 +160,7 @@ class WebPropertyController extends Controller
 
         Auth::login($user);
 
-        return redirect()->route('home');
+        return redirect()->route('properties.mine');
     }
 
     public function logout(Request $request)

@@ -50,6 +50,7 @@
             <a href="{{ route('home') }}" class="brand">KejaFinder</a>
             <div class="nav-links">
                 @auth
+                    <a href="{{ route('properties.mine') }}" class="btn-link">My Properties</a>
                     <a href="{{ route('properties.create') }}" class="btn-primary">+ Post Property</a>
                     <span>Hi, {{ auth()->user()->name }}</span>
                     <form action="{{ route('logout') }}" method="POST" style="display:inline;">
