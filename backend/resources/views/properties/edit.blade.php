@@ -5,7 +5,7 @@
 
 <div class="form-box">
     <h1>Edit Property</h1>
-    <p class="subtitle">Update your listing details, status, or add more photos.</p>
+    <p class="subtitle">Update your listing details, map pin, status, or add more photos.</p>
 
     <form action="{{ route('properties.update', $property) }}" method="POST" enctype="multipart/form-data">
         @csrf
@@ -67,10 +67,41 @@
             <textarea name="description" rows="3">{{ old('description', $property->description) }}</textarea>
         </div>
         <div class="form-group">
+            <label>Pin Exact Location on Map (Click to move pin)</label>
+            <div id="picker-map" style="height:260px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;"></div>
+            <div class="form-row">
+                <input type="text" id="latitude" name="latitude" value="{{ old('latitude', $property->latitude) }}" placeholder="Latitude" readonly>
+                <input type="text" id="longitude" name="longitude" value="{{ old('longitude', $property->longitude) }}" placeholder="Longitude" readonly>
+            </div>
+        </div>
+        <div class="form-group">
             <label>Add More Photos (Optional)</label>
             <input type="file" name="images[]" multiple accept="image/*">
         </div>
         <button type="submit" class="btn-primary" style="width:100%;">Save Changes</button>
     </form>
 </div>
+
+<script>
+    const savedLat = {{ $property->latitude ?? -0.3031 }};
+    const savedLng = {{ $property->longitude ?? 36.0800 }};
+    const hasCoords = {{ ($property->latitude && $property->longitude) ? 'true' : 'false' }};
+
+    const map = L.map('picker-map').setView([savedLat, savedLng], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    let marker = hasCoords ? L.marker([savedLat, savedLng]).addTo(map) : null;
+    map.on('click', function (e) {
+        const { lat, lng } = e.latlng;
+        document.getElementById('latitude').value = lat.toFixed(6);
+        document.getElementById('longitude').value = lng.toFixed(6);
+        if (marker) {
+            marker.setLatLng([lat, lng]);
+        } else {
+            marker = L.marker([lat, lng]).addTo(map);
+        }
+    });
+</script>
 @endsection

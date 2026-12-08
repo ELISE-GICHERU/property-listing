@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KejaFinder — Kenya Property Listings</title>
+    <link rel="stylesheet" href="{{ asset('leaflet.css') }}" />
+    <script src="{{ asset('leaflet.js') }}"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
         body { background: #f8fafc; color: #1e293b; line-height: 1.5; }
         a { text-decoration: none; color: inherit; }
-        nav { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10; }
+        nav { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1000; }
         .nav-inner { max-width: 1100px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
         .brand { font-size: 1.35rem; font-weight: 800; color: #047857; }
         .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
