@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Models\Property;
 use App\Models\PropertyImage;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -22,6 +24,14 @@ class WebPropertyController extends Controller
 
         if ($request->filled('type')) {
             $query->where('type', $request->type);
+        }
+
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
+
+        if ($request->filled('furnishing')) {
+            $query->where('furnishing', $request->furnishing);
         }
 
         if ($request->filled('max_price')) {
@@ -45,6 +55,58 @@ class WebPropertyController extends Controller
         return view('properties.show', compact('property'));
     }
 
+    public function book(Request $request, Property $property)
+    {
+        abort_if($property->type !== 'airbnb' || $property->status !== 'available', 403);
+
+        $validated = $request->validate([
+            'guest_name'  => 'required|string|max:255',
+            'guest_phone' => 'required|string|max:20',
+            'guest_email' => 'nullable|email|max:255',
+            'check_in'    => 'required|date|after_or_equal:today',
+            'check_out'   => 'required|date|after:check_in',
+            'guests'      => 'required|integer|min:1|max:20',
+        ]);
+
+        $nights = Carbon::parse($validated['check_in'])->diffInDays(Carbon::parse($validated['check_out']));
+        $totalPrice = $nights * $property->price;
+
+        $property->bookings()->create([
+            'guest_name'  => $validated['guest_name'],
+            'guest_phone' => $validated['guest_phone'],
+            'guest_email' => $validated['guest_email'] ?? null,
+            'check_in'    => $validated['check_in'],
+            'check_out'   => $validated['check_out'],
+            'guests'      => $validated['guests'],
+            'total_price' => $totalPrice,
+            'status'      => 'pending',
+        ]);
+
+        return back()->with('success', "Booking request sent for {$nights} night(s) (Total: KES " . number_format($totalPrice) . "). The host will contact you shortly!");
+    }
+
+    public function myBookings(Request $request)
+    {
+        $bookings = Booking::whereHas('property', function ($q) use ($request) {
+            $q->where('user_id', $request->user()->id);
+        })->with('property')->latest()->get();
+
+        return view('bookings.mine', compact('bookings'));
+    }
+
+    public function updateBookingStatus(Request $request, Booking $booking)
+    {
+        abort_if($booking->property->user_id !== $request->user()->id, 403);
+
+        $validated = $request->validate([
+            'status' => 'required|in:pending,confirmed,cancelled',
+        ]);
+
+        $booking->update(['status' => $validated['status']]);
+
+        return back()->with('success', 'Booking status updated to ' . $validated['status'] . '.');
+    }
+
     public function create()
     {
         return view('properties.create');
@@ -59,8 +121,9 @@ class WebPropertyController extends Controller
             'location'    => 'required|string|max:255',
             'latitude'    => 'nullable|numeric',
             'longitude'   => 'nullable|numeric',
-            'type'        => 'required|in:rent,sale',
+            'type'        => 'required|in:rent,sale,airbnb',
             'category'    => 'required|string|max:100',
+            'furnishing'  => 'required|in:furnished,unfurnished',
             'bedrooms'    => 'required|integer|min:0',
             'bathrooms'   => 'required|integer|min:0',
             'images'      => 'nullable|array',
@@ -97,8 +160,9 @@ class WebPropertyController extends Controller
             'location'    => 'required|string|max:255',
             'latitude'    => 'nullable|numeric',
             'longitude'   => 'nullable|numeric',
-            'type'        => 'required|in:rent,sale',
+            'type'        => 'required|in:rent,sale,airbnb',
             'category'    => 'required|string|max:100',
+            'furnishing'  => 'required|in:furnished,unfurnished',
             'bedrooms'    => 'required|integer|min:0',
             'bathrooms'   => 'required|integer|min:0',
             'status'      => 'required|in:available,occupied,sold',
@@ -164,15 +228,23 @@ class WebPropertyController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|email|unique:users',
-            'password' => 'required|min:8|confirmed',
+            'name'      => 'required|string|max:255',
+            'email'     => 'required|email|unique:users',
+            'phone'     => 'required|string|max:20',
+            'facebook'  => 'nullable|url|max:255',
+            'instagram' => 'nullable|url|max:255',
+            'tiktok'    => 'nullable|url|max:255',
+            'password'  => 'required|min:8|confirmed',
         ]);
 
         $user = User::create([
-            'name'     => $validated['name'],
-            'email'    => $validated['email'],
-            'password' => Hash::make($validated['password']),
+            'name'      => $validated['name'],
+            'email'     => $validated['email'],
+            'phone'     => $validated['phone'],
+            'facebook'  => $validated['facebook'] ?? null,
+            'instagram' => $validated['instagram'] ?? null,
+            'tiktok'    => $validated['tiktok'] ?? null,
+            'password'  => Hash::make($validated['password']),
         ]);
 
         Auth::login($user);

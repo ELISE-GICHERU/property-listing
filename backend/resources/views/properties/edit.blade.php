@@ -5,7 +5,7 @@
 
 <div class="form-box">
     <h1>Edit Property</h1>
-    <p class="subtitle">Update your listing details, map pin, status, or manage photos.</p>
+    <p class="subtitle">Update your listing details, furnishing, map pin, status, or manage photos.</p>
 
     @if($property->images->count() > 0)
         <div class="form-group">
@@ -35,7 +35,7 @@
         </div>
         <div class="form-row form-group">
             <div>
-                <label>Price (KES)</label>
+                <label>Price (KES / month or / night)</label>
                 <input type="number" name="price" value="{{ old('price', $property->price) }}" required>
             </div>
             <div>
@@ -49,6 +49,7 @@
                 <select name="type">
                     <option value="rent" {{ $property->type == 'rent' ? 'selected' : '' }}>For Rent</option>
                     <option value="sale" {{ $property->type == 'sale' ? 'selected' : '' }}>For Sale</option>
+                    <option value="airbnb" {{ $property->type == 'airbnb' ? 'selected' : '' }}>Airbnb / Short Stay</option>
                 </select>
             </div>
             <div>
@@ -60,15 +61,25 @@
                 </select>
             </div>
         </div>
-        <div class="form-group">
-            <label>Category</label>
-            <select name="category">
-                <option value="apartment" {{ $property->category == 'apartment' ? 'selected' : '' }}>Apartment</option>
-                <option value="bedsitter" {{ $property->category == 'bedsitter' ? 'selected' : '' }}>Bedsitter</option>
-                <option value="1-bedroom" {{ $property->category == '1-bedroom' ? 'selected' : '' }}>1-Bedroom</option>
-                <option value="house" {{ $property->category == 'house' ? 'selected' : '' }}>House</option>
-                <option value="land" {{ $property->category == 'land' ? 'selected' : '' }}>Land</option>
-            </select>
+        <div class="form-row form-group">
+            <div>
+                <label>House Size / Category</label>
+                <select name="category">
+                    <option value="studio" {{ $property->category == 'studio' ? 'selected' : '' }}>Studio / Bedsitter</option>
+                    <option value="1-bedroom" {{ $property->category == '1-bedroom' ? 'selected' : '' }}>1-Bedroom</option>
+                    <option value="2-bedroom" {{ $property->category == '2-bedroom' ? 'selected' : '' }}>2-Bedroom</option>
+                    <option value="3-bedroom" {{ $property->category == '3-bedroom' ? 'selected' : '' }}>3-Bedroom</option>
+                    <option value="house" {{ $property->category == 'house' ? 'selected' : '' }}>House / Villa</option>
+                    <option value="land" {{ $property->category == 'land' ? 'selected' : '' }}>Land</option>
+                </select>
+            </div>
+            <div>
+                <label>Furnishing Status</label>
+                <select name="furnishing">
+                    <option value="unfurnished" {{ ($property->furnishing ?? 'unfurnished') == 'unfurnished' ? 'selected' : '' }}>Unfurnished</option>
+                    <option value="furnished" {{ ($property->furnishing ?? '') == 'furnished' ? 'selected' : '' }}>Furnished</option>
+                </select>
+            </div>
         </div>
         <div class="form-row form-group">
             <div>

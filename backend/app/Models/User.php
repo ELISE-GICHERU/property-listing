@@ -14,6 +14,10 @@ class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'phone',
+        'facebook',
+        'instagram',
+        'tiktok',
         'password',
     ];
 
@@ -33,5 +37,17 @@ class User extends Authenticatable
     public function properties()
     {
         return $this->hasMany(Property::class);
+    }
+
+    public function getWhatsappNumberAttribute()
+    {
+        if (!$this->phone) {
+            return null;
+        }
+        $digits = preg_replace('/\D/', '', $this->phone);
+        if (str_starts_with($digits, '0')) {
+            return '254' . substr($digits, 1);
+        }
+        return $digits;
     }
 }

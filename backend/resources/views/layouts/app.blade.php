@@ -8,18 +8,18 @@
     <script src="{{ asset('leaflet.js') }}"></script>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: #f8fafc; color: #1e293b; line-height: 1.5; }
+        body { background: #f8fafc; color: #1e293b; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
         a { text-decoration: none; color: inherit; }
         nav { background: #ffffff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 1000; }
         .nav-inner { max-width: 1100px; margin: 0 auto; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
         .brand { font-size: 1.35rem; font-weight: 800; color: #047857; }
-        .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
+        .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; flex-wrap: wrap; }
         .btn-primary { background: #059669; color: #ffffff !important; padding: 9px 16px; border-radius: 8px; font-weight: 600; border: none; cursor: pointer; display: inline-block; }
         .btn-primary:hover { background: #047857; }
         .btn-link { color: #334155; font-weight: 600; }
         .btn-link:hover { color: #059669; }
         .btn-danger { background: none; border: none; color: #dc2626; font-weight: 600; cursor: pointer; }
-        main { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+        main { max-width: 1100px; width: 100%; margin: 0 auto; padding: 32px 20px; flex: 1; }
         .alert-success { background: #d1fae5; border: 1px solid #34d399; color: #065f46; padding: 12px 16px; border-radius: 8px; margin-bottom: 24px; }
         h1 { font-size: 1.9rem; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
         .subtitle { color: #64748b; margin-bottom: 24px; }
@@ -44,6 +44,12 @@
         .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; color: #334155; }
         .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
         .error-text { color: #dc2626; font-size: 0.85rem; margin-top: 4px; }
+        footer { background: #0f172a; color: #cbd5e1; margin-top: 48px; padding: 36px 20px 24px; }
+        .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+        .footer-title { color: #ffffff; font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+        .footer-links { display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; }
+        .footer-links a:hover { color: #34d399; }
+        .footer-bottom { max-width: 1100px; margin: 24px auto 0; padding-top: 16px; border-top: 1px solid #1e293b; text-align: center; font-size: 0.82rem; color: #94a3b8; }
     </style>
 </head>
 <body>
@@ -51,8 +57,10 @@
         <div class="nav-inner">
             <a href="{{ route('home') }}" class="brand">KejaFinder</a>
             <div class="nav-links">
+                <a href="{{ route('faqs') }}" class="btn-link">FAQs</a>
                 @auth
                     <a href="{{ route('properties.mine') }}" class="btn-link">My Properties</a>
+                    <a href="{{ route('bookings.mine') }}" class="btn-link">Bookings</a>
                     <a href="{{ route('properties.create') }}" class="btn-primary">+ Post Property</a>
                     <span>Hi, {{ auth()->user()->name }}</span>
                     <form action="{{ route('logout') }}" method="POST" style="display:inline;">
@@ -74,5 +82,34 @@
 
         @yield('content')
     </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div>
+                <div class="footer-title" style="color:#34d399; font-size:1.25rem;">KejaFinder</div>
+                <p style="font-size:0.9rem; color:#94a3b8;">Verified rentals, homes for sale, and Airbnbs across Nakuru and Kenya.</p>
+            </div>
+            <div>
+                <div class="footer-title">Platform Support</div>
+                <div class="footer-links">
+                    <a href="{{ route('faqs') }}">FAQs & Help Center</a>
+                    <a href="tel:+254700000000">Phone: +254 700 000 000</a>
+                    <a href="https://wa.me" target="_blank">WhatsApp: +254 700 000 000</a>
+                </div>
+            </div>
+            <div>
+                <div class="footer-title">Follow Us</div>
+                <div class="footer-links">
+                    <a href="https://facebook.com" target="_blank">Facebook</a>
+                    <a href="https://instagram.com" target="_blank">Instagram</a>
+                    <a href="https://x.com" target="_blank">X (Twitter)</a>
+                    <a href="https://tiktok.com" target="_blank">TikTok</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; {{ date('Y') }} KejaFinder Kenya. All rights reserved.
+        </div>
+    </footer>
 </body>
 </html>

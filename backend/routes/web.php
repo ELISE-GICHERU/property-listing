@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [WebPropertyController::class, 'index'])->name('home');
 Route::get('/properties/{property}', [WebPropertyController::class, 'show'])->name('properties.show');
+Route::view('/faqs', 'faqs')->name('faqs');
+Route::post('/properties/{property}/book', [WebPropertyController::class, 'book'])->name('properties.book');
 
 Route::get('/login', [WebPropertyController::class, 'showLogin'])->name('login');
 Route::post('/login', [WebPropertyController::class, 'login']);
@@ -14,6 +16,8 @@ Route::post('/logout', [WebPropertyController::class, 'logout'])->name('logout')
 
 Route::middleware('auth')->group(function () {
     Route::get('/my-properties', [WebPropertyController::class, 'myProperties'])->name('properties.mine');
+    Route::get('/my-bookings', [WebPropertyController::class, 'myBookings'])->name('bookings.mine');
+    Route::patch('/bookings/{booking}/status', [WebPropertyController::class, 'updateBookingStatus'])->name('bookings.status');
     Route::get('/post-property', [WebPropertyController::class, 'create'])->name('properties.create');
     Route::post('/post-property', [WebPropertyController::class, 'store'])->name('properties.store');
     Route::get('/properties/{property}/edit', [WebPropertyController::class, 'edit'])->name('properties.edit');

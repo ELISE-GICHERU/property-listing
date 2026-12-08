@@ -8,11 +8,11 @@
         @csrf
         <div class="form-group">
             <label>Property Title</label>
-            <input type="text" name="title" required placeholder="e.g. Spacious 2-Bedroom Apartment">
+            <input type="text" name="title" required placeholder="e.g. Furnished 2-Bedroom Apartment in Milimani">
         </div>
         <div class="form-row form-group">
             <div>
-                <label>Price (KES)</label>
+                <label>Price (KES / month or / night)</label>
                 <input type="number" name="price" required placeholder="25000">
             </div>
             <div>
@@ -26,18 +26,27 @@
                 <select name="type">
                     <option value="rent">For Rent</option>
                     <option value="sale">For Sale</option>
+                    <option value="airbnb">Airbnb / Short Stay</option>
                 </select>
             </div>
             <div>
-                <label>Category</label>
+                <label>House Size / Category</label>
                 <select name="category">
-                    <option value="apartment">Apartment</option>
-                    <option value="bedsitter">Bedsitter</option>
+                    <option value="studio">Studio / Bedsitter</option>
                     <option value="1-bedroom">1-Bedroom</option>
-                    <option value="house">House</option>
+                    <option value="2-bedroom">2-Bedroom</option>
+                    <option value="3-bedroom">3-Bedroom</option>
+                    <option value="house">House / Villa</option>
                     <option value="land">Land</option>
                 </select>
             </div>
+        </div>
+        <div class="form-group">
+            <label>Furnishing Status (For 1-Bedroom, 2-Bedroom, 3-Bedroom, etc.)</label>
+            <select name="furnishing">
+                <option value="unfurnished">Unfurnished</option>
+                <option value="furnished">Furnished</option>
+            </select>
         </div>
         <div class="form-row form-group">
             <div>
@@ -51,7 +60,7 @@
         </div>
         <div class="form-group">
             <label>Description</label>
-            <textarea name="description" rows="3" placeholder="Describe amenities, water, security, etc."></textarea>
+            <textarea name="description" rows="3" placeholder="Describe amenities, Wi-Fi, water, security, etc."></textarea>
         </div>
         <div class="form-group">
             <label>Pin Exact Location on Map (Click to drop pin)</label>
@@ -70,7 +79,7 @@
 </div>
 
 <script>
-    const defaultLat = -0.3031, defaultLng = 36.0800; // Nakuru, Kenya
+    const defaultLat = -0.3031, defaultLng = 36.0800;
     const map = L.map('picker-map').setView([defaultLat, defaultLng], 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap contributors'

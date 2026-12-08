@@ -2,67 +2,36 @@
 
 @section('content')
 <h1>Find Your Next Home</h1>
-<p class="subtitle">Browse verified rentals and properties for sale across Kenya.</p>
+<p class="subtitle">Browse verified rentals, properties for sale, and Airbnbs across Kenya.</p>
 
 <form method="GET" action="{{ route('home') }}" class="search-bar">
     <input type="text" name="location" value="{{ request('location') }}" placeholder="Location (e.g. Milimani, Nakuru)">
     <select name="type">
-        <option value="">All Types (Rent & Sale)</option>
+        <option value="">All Types (Rent, Sale & Airbnb)</option>
         <option value="rent" {{ request('type') == 'rent' ? 'selected' : '' }}>For Rent</option>
         <option value="sale" {{ request('type') == 'sale' ? 'selected' : '' }}>For Sale</option>
+        <option value="airbnb" {{ request('type') == 'airbnb' ? 'selected' : '' }}>Airbnb / Short Stay</option>
+    </select>
+    <select name="category">
+        <option value="">All House Sizes</option>
+        <option value="studio" {{ request('category') == 'studio' ? 'selected' : '' }}>Studio / Bedsitter</option>
+        <option value="1-bedroom" {{ request('category') == '1-bedroom' ? 'selected' : '' }}>1-Bedroom</option>
+        <option value="2-bedroom" {{ request('category') == '2-bedroom' ? 'selected' : '' }}>2-Bedroom</option>
+        <option value="3-bedroom" {{ request('category') == '3-bedroom' ? 'selected' : '' }}>3-Bedroom</option>
+        <option value="house" {{ request('category') == 'house' ? 'selected' : '' }}>House / Villa</option>
+    </select>
+    <select name="furnishing">
+        <option value="">Furnished & Unfurnished</option>
+        <option value="furnished" {{ request('furnishing') == 'furnished' ? 'selected' : '' }}>Furnished</option>
+        <option value="unfurnished" {{ request('furnishing') == 'unfurnished' ? 'selected' : '' }}>Unfurnished</option>
     </select>
     <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max Price (KES)">
     <button type="submit" class="btn-primary">Search</button>
 </form>
 
-@php
-    $mappableProperties = $properties->filter(fn($p) => $p->latitude && $p->longitude)->map(fn($p) => [
-        'title'    => $p->title,
-        'price'    => 'KES ' . number_format($p->price),
-        'location' => $p->location,
-        'lat'      => (float) $p->latitude,
-        'lng'      => (float) $p->longitude,
-        'url'      => route('properties.show', $p),
-    ])->values();
-@endphp
-
-@if($mappableProperties->count() > 0)
-    <div style="margin-bottom: 32px;">
-        <h2 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: #0f172a;">Explore Properties on Map ({{ $mappableProperties->count() }} pinned)</h2>
-        <div id="all-properties-map" style="height: 320px; border-radius: 12px; border: 1px solid #cbd5e1; box-shadow: 0 1px 3px rgba(0,0,0,0.06);"></div>
-    </div>
-
-    <script>
-        const listings = {!! json_encode($mappableProperties) !!};
-
-        const allMap = L.map('all-properties-map').setView([listings[0].lat, listings[0].lng], 13);
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(allMap);
-
-        const bounds = [];
-        listings.forEach(item => {
-            const marker = L.marker([item.lat, item.lng]).addTo(allMap);
-            marker.bindPopup(`
-                <div style="font-family:system-ui,sans-serif; min-width:150px;">
-                    <strong style="display:block; margin-bottom:2px;">${item.title}</strong>
-                    <span style="color:#047857; font-weight:700;">${item.price}</span><br>
-                    <small style="color:#64748b;">${item.location}</small><br>
-                    <a href="${item.url}" style="display:inline-block; margin-top:6px; color:#059669; font-weight:600;">View Details →</a>
-                </div>
-            `);
-            bounds.push([item.lat, item.lng]);
-        });
-
-        if (bounds.length > 1) {
-            allMap.fitBounds(bounds, { padding: [40, 40] });
-        }
-    </script>
-@endif
-
 <div class="grid-cards">
     @forelse($properties as $property)
-        <div class="card">
+        <div class="card" style="{{ $property->status === 'available' ? 'border: 1.5px solid #10b981;' : 'opacity: 0.85;' }}">
             @if($property->images->count() > 0)
                 <img src="{{ $property->images->first()->image_url }}" alt="{{ $property->title }}">
             @else
@@ -70,15 +39,29 @@
             @endif
 
             <div class="card-body">
-                <div class="card-top">
-                    <span class="badge">{{ $property->type }}</span>
-                    <span class="price">KES {{ number_format($property->price) }}</span>
+                <div class="card-top" style="flex-wrap:wrap; gap:6px;">
+                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                        <span class="badge">{{ $property->type }} · {{ $property->category }}</span>
+                        @if(in_array($property->category, ['1-bedroom', '2-bedroom', '3-bedroom', 'studio', 'house']))
+                            <span class="badge" style="{{ $property->furnishing === 'furnished' ? 'background:#fef3c7; color:#92400e;' : 'background:#e2e8f0; color:#334155;' }}">
+                                {{ ucfirst($property->furnishing ?? 'unfurnished') }}
+                            </span>
+                        @endif
+                        @if($property->status === 'available')
+                            <span class="badge" style="background:#d1fae5; color:#065f46;">Available</span>
+                        @else
+                            <span class="badge" style="background:#fee2e2; color:#991b1b;">{{ $property->status }}</span>
+                        @endif
+                    </div>
+                    <span class="price">KES {{ number_format($property->price) }}{{ $property->type === 'airbnb' ? '/night' : '' }}</span>
                 </div>
                 <div class="card-title">{{ $property->title }}</div>
                 <div class="card-loc">{{ $property->location }}</div>
                 <div class="card-footer">
                     <span>{{ $property->bedrooms }} Beds · {{ $property->bathrooms }} Baths</span>
-                    <a href="{{ route('properties.show', $property) }}" class="details-link">View Details →</a>
+                    <a href="{{ route('properties.show', $property) }}" class="details-link">
+                        {{ $property->type === 'airbnb' && $property->status === 'available' ? 'Book Stay →' : 'View Details →' }}
+                    </a>
                 </div>
             </div>
         </div>
