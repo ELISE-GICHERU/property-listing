@@ -5,7 +5,25 @@
 
 <div class="form-box">
     <h1>Edit Property</h1>
-    <p class="subtitle">Update your listing details, map pin, status, or add more photos.</p>
+    <p class="subtitle">Update your listing details, map pin, status, or manage photos.</p>
+
+    @if($property->images->count() > 0)
+        <div class="form-group">
+            <label>Current Photos (Click × to remove)</label>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px;">
+                @foreach($property->images as $img)
+                    <div style="position:relative; border-radius:8px; overflow:hidden; border:1px solid #cbd5e1;">
+                        <img src="{{ $img->image_url }}" alt="Property photo" style="width:100%; height:90px; object-fit:cover; display:block;">
+                        <form action="{{ route('property-images.destroy', $img) }}" method="POST" style="position:absolute; top:4px; right:4px;" onsubmit="return confirm('Remove this photo?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" style="background:#dc2626; color:#fff; border:none; border-radius:999px; width:24px; height:24px; font-weight:bold; cursor:pointer; line-height:1;">×</button>
+                        </form>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
 
     <form action="{{ route('properties.update', $property) }}" method="POST" enctype="multipart/form-data">
         @csrf

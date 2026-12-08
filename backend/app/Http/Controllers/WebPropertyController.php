@@ -3,10 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Property;
+use App\Models\PropertyImage;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 
 class WebPropertyController extends Controller
 {
@@ -80,6 +82,7 @@ class WebPropertyController extends Controller
     public function edit(Request $request, Property $property)
     {
         abort_if($property->user_id !== $request->user()->id, 403);
+        $property->load('images');
         return view('properties.edit', compact('property'));
     }
 
@@ -121,6 +124,16 @@ class WebPropertyController extends Controller
         $property->delete();
 
         return redirect()->route('properties.mine')->with('success', 'Property deleted.');
+    }
+
+    public function destroyImage(Request $request, PropertyImage $image)
+    {
+        abort_if($image->property->user_id !== $request->user()->id, 403);
+
+        Storage::disk('public')->delete($image->image_path);
+        $image->delete();
+
+        return back()->with('success', 'Photo removed.');
     }
 
     public function showLogin()

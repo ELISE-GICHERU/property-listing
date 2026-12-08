@@ -19,4 +19,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/properties/{property}/edit', [WebPropertyController::class, 'edit'])->name('properties.edit');
     Route::put('/properties/{property}', [WebPropertyController::class, 'update'])->name('properties.update');
     Route::delete('/properties/{property}', [WebPropertyController::class, 'destroy'])->name('properties.destroy');
+    Route::delete('/property-images/{image}', [WebPropertyController::class, 'destroyImage'])->name('property-images.destroy');
 });
