@@ -5,10 +5,16 @@
 
 <div class="card" style="padding:24px;">
     @if($property->images->count() > 0)
-        <div class="grid-cards" style="margin-bottom:20px;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-bottom: 20px;">
             @foreach($property->images as $img)
-                <img src="{{ $img->image_url }}" alt="{{ $property->title }}" style="border-radius:8px;">
+                <img src="{{ $img->image_url }}"
+                     alt="{{ $property->title }}"
+                     style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e8f0;">
             @endforeach
+        </div>
+    @else
+        <div style="width: 100%; height: 220px; background: #f1f5f9; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #64748b; margin-bottom: 1px dashed #cbd5e1;">
+            No photos uploaded for this listing yet
         </div>
     @endif
 
@@ -147,8 +153,8 @@
 
                 @if($property->user->whatsapp_number)
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <a href="tel:{{ $property->user->phone }}" class="btn-link" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; background:#fff;">Call Landlord</a>
-                        <a href="https://wa.me{{ $property->user->whatsapp_number }}?text={{ urlencode('Hi ' . $property->user->name . ', I am interested in your available property "' . $property->title . '" on KejaFinder.') }}" target="_blank" class="btn-primary" style="background:#16a34a;">Chat on WhatsApp</a>
+                        <a href="tel:{{ $property->user->phone }}" class="btn btn-primary">Call Landlord</a> 
+                        <a href="https://wa.me{{ $property->user->whatsapp_number }}? text={{urlencode("Hello, I saw your property '{$property->title}' in {$property->location} on kejaFinder.") }}" target="_blank" rel="noopener noreferrer" classs="<btn" style="background:#16a34a; color:#ffffff;">Whatsapp</a>
                     </div>
                 @endif
             </div>
