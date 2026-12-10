@@ -36,7 +36,7 @@
         @if($property->type === 'airbnb')
             <div style="background:#ecfdf5; padding:20px; border-radius:10px; border:1.5px solid #10b981; margin-bottom:22px;">
                 <h3 style="font-size:1.15rem; font-weight:800; color:#065f46; margin-bottom:4px;">Book This Airbnb Stay Online</h3>
-                <p style="font-size:0.9rem; color:#047857; margin-bottom:14px;">Select your check-in and check-out dates to reserve instantly.</p>
+                <p style="font-size:0.9rem; color:#047857; margin-bottom:14px;">Choose your check-in and check-out dates below to see your stay duration and total cost.</p>
 
                 @if($errors->any())
                     <p class="error-text" style="margin-bottom:12px;">{{ $errors->first() }}</p>
@@ -54,6 +54,18 @@
                             <input type="date" id="check_out" name="check_out" min="{{ date('Y-m-d', strtotime('+1 day')) }}" required>
                         </div>
                     </div>
+
+                    <div class="form-row form-group">
+                        <div>
+                            <label>Duration of Stay</label>
+                            <input type="text" id="stay_duration" value="Select check-in & check-out dates" readonly style="background:#f1f5f9; font-weight:700; color:#065f46;">
+                        </div>
+                        <div>
+                            <label>Estimated Total Cost</label>
+                            <input type="text" id="stay_total" value="KES 0" readonly style="background:#f1f5f9; font-weight:700; color:#047857;">
+                        </div>
+                    </div>
+
                     <div class="form-row form-group">
                         <div>
                             <label>Your Full Name</label>
@@ -75,8 +87,6 @@
                         </div>
                     </div>
 
-                    <div id="booking-summary" style="background:#ffffff; padding:12px 14px; border-radius:8px; border:1px solid #a7f3d0; margin-bottom:14px; font-size:0.92rem; color:#065f46; display:none;"></div>
-
                     <button type="submit" class="btn-primary" style="width:100%;">Confirm Online Booking</button>
                 </form>
 
@@ -84,7 +94,8 @@
                     const ratePerNight = {{ (float) $property->price }};
                     const checkInEl = document.getElementById('check_in');
                     const checkOutEl = document.getElementById('check_out');
-                    const summaryEl = document.getElementById('booking-summary');
+                    const durationEl = document.getElementById('stay_duration');
+                    const totalEl = document.getElementById('stay_total');
 
                     function updateBookingTotal() {
                         if (!checkInEl.value || !checkOutEl.value) return;
@@ -92,12 +103,11 @@
                         const d2 = new Date(checkOutEl.value);
                         const nights = Math.round((d2 - d1) / (1000 * 60 * 60 * 24));
                         if (nights > 0) {
-                            const total = (nights * ratePerNight).toLocaleString();
-                            summaryEl.style.display = 'block';
-                            summaryEl.innerHTML = `<strong>${nights} night(s)</strong> × KES ${ratePerNight.toLocaleString()} = <strong>KES ${total}</strong>`;
+                            durationEl.value = nights === 1 ? '1 Night' : `${nights} Nights`;
+                            totalEl.value = 'KES ' + (nights * ratePerNight).toLocaleString();
                         } else {
-                            summaryEl.style.display = 'block';
-                            summaryEl.innerHTML = `<span style="color:#dc2626;">Check-out date must be after check-in date.</span>`;
+                            durationEl.value = 'Invalid dates';
+                            totalEl.value = 'Check-out must be after check-in';
                         }
                     }
 
@@ -146,22 +156,21 @@
             @if($property->user->facebook || $property->user->instagram || $property->user->tiktok)
                 <div style="margin-top:14px; padding-top:12px; border-top:1px solid #e2e8f0; display:flex; gap:14px; flex-wrap:wrap; font-size:0.88rem;">
                     <span style="color:#64748b; font-weight:600;">Landlord Socials:</span>
+
                     @if($property->user->facebook)
-                        <a href="{{ $property->user->facebook }}" target="_blank" class="details-link">Facebook</a>
+                        <a href="{{ $property->user->facebook }}" target="_blank" rel="noopener norefferer" style="color:#2563eb; text-decoration: none; font-weight: 500;">Facebook</a>
                     @endif
+
                     @if($property->user->instagram)
-                        <a href="{{ $property->user->instagram }}" target="_blank" class="details-link">Instagram</a>
+                        <a href="{{ $property->user->instagram }}" target="_blank" rel="noopener noreferrer" style="color:#db2777; text-decoration: none; font-weight: 500;">instagram</a>
                     @endif
+                    
                     @if($property->user->tiktok)
-                        <a href="{{ $property->user->tiktok }}" target="_blank" class="details-link">TikTok</a>
+                        <a href="{{ $property->user->tiktok }}" target="_blank" rel="noopener noreferrer" style="color:#0f172a; text-decoration: none; font-weight: 500;">TikTok</a>
                     @endif
                 </div>
-            @endif
-        </div>
-    @else
-        <div style="background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:14px 16px; border-radius:8px; font-size:0.92rem;">
-            This property is currently marked as <strong>{{ $property->status }}</strong>. Location map and direct landlord contact details are only shown for available houses.
-        </div>
-    @endif
+@endif
+@endif
 </div>
 @endsection
+
