@@ -93,22 +93,22 @@
                 <div class="footer-title">Platform Support</div>
                 <div class="footer-links">
                     <a href="{{ route('faqs') }}">FAQs & Help Center</a>
-                    <a href="tel:+254700000000">Phone: +254 700 000 000</a>
-                    <a href="https://wa.me" target="_blank">WhatsApp: +254 700 000 000</a>
+                    <a href="tel:+254736775839">Phone: +254 712 345 678</a>
+                    <a href="https://wa.me/254736775839" target="_blank" rel="noopener noreferrer">WhatsApp:+254 712 345 678</a>
                 </div>
             </div>
             <div>
                 <div class="footer-title">Follow Us</div>
                 <div class="footer-links">
-                    <a href="https://facebook.com" target="_blank">Facebook</a>
-                    <a href="https://instagram.com" target="_blank">Instagram</a>
-                    <a href="https://x.com" target="_blank">X (Twitter)</a>
-                    <a href="https://tiktok.com" target="_blank">TikTok</a>
+                    <a href="https://facebook.com" target="_blank">Facebook (@kejafinder)</a>
+                    <a href="https://instagram.com" target="_blank">Instagram (@kejafinder)</a>
+                    <a href="https://x.com" target="_blank">X (Twitter) (@kejafinder)</a>
+                    <a href="https://tiktok.com" target="_blank">TikTok (@kejafinder)</a>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            &copy; {{ date('Y') }} KejaFinder Kenya. All rights reserved.
+        <div style="text-align:center; padding-top:16px; border-top:1px solid #1e293b; margin-top:20px; color:#94a3b8; font-size:0.85rem;">
+            @ 2026 KejaFinder Kenya. All rights reserved.
         </div>
     </footer>
 </body>

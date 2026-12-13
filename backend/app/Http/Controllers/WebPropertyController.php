@@ -235,6 +235,8 @@ class WebPropertyController extends Controller
             'instagram' => 'nullable|url|max:255',
             'tiktok'    => 'nullable|url|max:255',
             'password'  => 'required|min:8|confirmed',
+            'contact_number' => 'nullable|string|max:20',
+            'whatsapp_number' => 'nullable|string|max:20',
         ]);
 
         $user = User::create([

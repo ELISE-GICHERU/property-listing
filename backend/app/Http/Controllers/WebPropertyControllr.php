@@ -119,6 +119,8 @@ class WebPropertyController extends Controller
             'bathrooms'   => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpeg,png,jpg,webp|max:4096',
+            'contact_number' => 'nullable|string|max:20',
+            'whatsapp_number' => 'nullable|string|max:20',
         ]);
 
         $property = $request->user()->properties()->create($validated);

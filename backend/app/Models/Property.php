@@ -23,6 +23,8 @@ class Property extends Model
         'bedrooms',
         'bathrooms',
         'status',
+        'contact_number',
+        'whatsapp_number',
     ];
 
     public function user()

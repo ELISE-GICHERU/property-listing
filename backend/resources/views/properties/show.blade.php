@@ -150,11 +150,26 @@
                         <br><span style="color:#334155; font-size:0.9rem;">Phone: <strong>{{ $property->user->phone }}</strong></span>
                     @endif
                 </div>
+                 @php
+                     $rawCall =$property->contact_number ?? $property->user->phone;
+                     $rawWa = $property->whatsapp_number ?? $property->user->whatsapp_number ?? $rawCall;
 
-                @if($property->user->whatsapp_number)
+                     $cleanWa = $rawWa ? preg_replace('/[^0-9]/', '', $rawWa) : null;
+                     if ($cleanWa && str_starts_with($cleanWa, '0')) {
+                         $cleanWa = '254' . substr($cleanWa, 1);
+                     }
+
+                     $waText = urlencode("Hello, I saw your property " . $property->title . " in " . $property->location . " on KejaFinder.");
+                @endphp
+
+                @if($rawCall || $cleanWa)
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <a href="tel:{{ $property->user->phone }}" class="btn btn-primary">Call Landlord</a> 
-                        <a href="https://wa.me{{ $property->user->whatsapp_number }}? text={{urlencode("Hello, I saw your property '{$property->title}' in {$property->location} on kejaFinder.") }}" target="_blank" rel="noopener noreferrer" classs="<btn" style="background:#16a34a; color:#ffffff;">Whatsapp</a>
+                        @if($rawCall)
+                            <a href="tel:{{ $rawCall }}" class="btn-primary">Call Landlord</a>
+                        @endif
+                        @if($cleanWa)
+                            <a href="https://wa.me/{{ $cleanWa }}?text={{  $waText }}" target="_blank" rel="noopener noreferrer" class="btn" style="background:#16a34a; color:ffffff;">WhatsApp</a>
+                        @endif
                     </div>
                 @endif
             </div>

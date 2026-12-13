@@ -74,7 +74,18 @@
             <label>Property Photos (Multiple allowed)</label>
             <input type="file" name="images[]" multiple accept="image/*">
         </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Contact Phone (e.g., +254712445678)</label>
+            <input type="text" name="contact_number" value="{{ old('contact_number', auth()->user()->phone) }}" placeholder="+254712445678">
+            </div> 
+            <div class="form-group">
+                <label>WhatsApp Number (e.g., 254712445678)</label>
+                <input type="text" name="whatsapp_number" value="{{ old('whatsapp_number', auth()->user()->phone) }}" placeholder="254712445678">       
+            </div>
+        </div>
         <button type="submit" class="btn-primary" style="width:100%;">Publish Listing</button>
+        
     </form>
 </div>
 
