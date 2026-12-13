@@ -25,6 +25,9 @@ class WebPropertyController extends Controller
         if ($request->filled('type')) {
             $query->where('type', $request->type);
         }
+        if ($request->filled('category')) {
+            $query->where('category', $request->category);
+        }
 
         if ($request->filled('max_price')) {
             $query->where('price', '<=', $request->max_price);
@@ -160,6 +163,8 @@ class WebPropertyController extends Controller
             'status'      => 'required|in:available,occupied,sold',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpeg,png,jpg,webp|max:4096',
+            'contact_number' => 'nullable|string|max:20',
+            'whatsapp_number' => 'nullable|string|max:20',
         ]);
 
         $property->update($validated);

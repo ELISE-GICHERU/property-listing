@@ -107,6 +107,16 @@
             <label>Add More Photos (Optional)</label>
             <input type="file" name="images[]" multiple accept="image/*">
         </div>
+        <div class="form-row form-group">
+        <div>
+            <label>Contact Phone (e.g., +254712345678)</label>
+            <input type="text" name="contact_number" value="{{ old('contact_number', $property->contact_number) }}" placeholder="=25412345678">
+</div>
+<div>
+            <label>WhatsApp Number (e.g., 25412345678)</label>
+            <input type="text" name="whatsapp_number" value="{{ old('whatsapp_number', $property->whatsapp_number) }}" placeholder="254712345678">
+</div>
+</div>
         <button type="submit" class="btn-primary" style="width:100%;">Save Changes</button>
     </form>
 </div>
