@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::table('properties', function (Blueprint $table) {
+            if (!Schema::hasColumn('properties', 'contact_number')) {
+                $table->string('contact_number')->nullable();
+            }
+            if (!Schema::hasColumn('properties', 'whatsapp_number')) {
+                $table->string('whatsapp_number')->nullable();
+            }
+        });
+        
+    }
+
+    public function down(): void
+    {
+        Schema::table('properties', function (Blueprint $table) {
+                $table->dropColumn(['contact_number', 'whatsapp_number']);
+
+        });
+    }
+};
