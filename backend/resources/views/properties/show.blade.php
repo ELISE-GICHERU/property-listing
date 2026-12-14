@@ -151,8 +151,8 @@
                     @endif
                 </div>
                  @php
-                     $rawCall =$property->contact_number ?? $property->user->phone;
-                     $rawWa = $property->whatsapp_number ?? $property->user->whatsapp_number ?? $rawCall;
+                     $rawCall =$property->contact_number ?: $property->user->phone?? null;
+                     $rawWa = $property->whatsapp_number ?: $property->user->whatsapp_number ?? $rawCall;
 
                      $cleanWa = $rawWa ? preg_replace('/[^0-9]/', '', $rawWa) : null;
                      if ($cleanWa && str_starts_with($cleanWa, '0')) {
@@ -163,9 +163,9 @@
                 @endphp
 
                 @if($rawCall || $cleanWa)
-                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px;">
                         @if($rawCall)
-                            <a href="tel:{{ $rawCall }}" class="btn-primary">Call Landlord</a>
+                            <a href="tel:{{ $rawCall }}" class="btn-primary">Call Landlord ({{ $rawCall }})</a>
                         @endif
                         @if($cleanWa)
                             <a href="https://wa.me/{{ $cleanWa }}?text={{  $waText }}" target="_blank" rel="noopener noreferrer" class="btn" style="background:#16a34a; color:ffffff;">WhatsApp</a>
