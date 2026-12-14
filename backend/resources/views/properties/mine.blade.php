@@ -13,7 +13,9 @@
     @forelse($properties as $property)
         <div class="card">
             @if($property->images->count() > 0)
-                <img src="{{ $property->images->first()->image_url }}" alt="{{ $property->title }}">
+                <img src="{{ $property->images->first()->image_url }}"
+                        alt="{{ $property->title }}"
+                        style="width:100%; height:220px; object-fit:cover; display:block;">
             @else
                 <div class="no-photo">No Photo Uploaded</div>
             @endif
