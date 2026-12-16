@@ -196,7 +196,16 @@ class WebPropertyController extends Controller
 
         return back()->with('success', 'Photo removed.');
     }
+    public function toggleStatus(Request $request, Property $property)
+    {
+        if ($property->user_id !== $request->user()->id) {
+            abort(403);
+        }
+        $nextStatus = ($property->status ?? 'available') === 'available' ? 'occupied' : 'available';
+        $property->update(['status' => $nextStatus]);
 
+        return back()->with('success', 'Property marked as ' . ucfirst($nextStatus) . '.');
+    }
     public function showLogin()
     {
         return view('auth.login');

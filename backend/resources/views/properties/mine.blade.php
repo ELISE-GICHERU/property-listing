@@ -30,6 +30,15 @@
 
                 <div class="card-footer">
                     <a href="{{ route('properties.edit', $property) }}" class="details-link">Edit</a>
+                    <form action="{{ route('properties.toggleStatus', $property) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('Patch')
+                        <button type="submit" class="btn" style="background:#f1f5f9; color:#0f172a; font-size:0.85rem; padding:6px 10px;">
+                            Mark as {{ ($property->status ?? 'available') === 'available' ? 'Occupied' : 'Available' }}
+                    </button>
+                    
+                    </form>
+
                     <form action="{{ route('properties.destroy', $property) }}" method="POST" onsubmit="return confirm('Delete this property permanently?');">
                         @csrf
                         @method('DELETE')

@@ -22,6 +22,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/post-property', [WebPropertyController::class, 'store'])->name('properties.store');
     Route::get('/properties/{property}/edit', [WebPropertyController::class, 'edit'])->name('properties.edit');
     Route::put('/properties/{property}', [WebPropertyController::class, 'update'])->name('properties.update');
+    Route::patch('/properties/{property}/toggle-status', [WebPropertyController::class, 'toggleStatus'])->name('properties.toggleStatus');
     Route::delete('/properties/{property}', [WebPropertyController::class, 'destroy'])->name('properties.destroy');
     Route::delete('/property-images/{image}', [WebPropertyController::class, 'destroyImage'])->name('property-images.destroy');
 });

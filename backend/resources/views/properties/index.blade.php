@@ -33,10 +33,10 @@
     @forelse($properties as $property)
         <div class="card" style="{{ $property->status === 'available' ? 'border: 1.5px solid #10b981;' : 'opacity: 0.85;' }}">
             @if($property->images->count() > 0)
-                <img src="{{ $property->images->first()->image_url }}" alt="{{ $property->title }}"> style="width:100%; height:220px; object-fit:cover; display:block;">
+                <img src="{{ $property->images->first()->image_url }}" alt="{{ $property->title }}" style="width:100%; height:220px; object-fit:cover; display:block;">
 
             @else
-                <div class="no-photo" style=wwidth:100%; height:220px; display:flex; align-items:center; justify-content:center;">No Photo Uploaded</div>
+                <div class="no-photo" style="width:100%; height:220px; display:flex; align-items:center; justify-content:center;">No Photo Uploaded</div>
             @endif
 
             <div class="card-body">
