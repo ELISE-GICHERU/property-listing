@@ -209,6 +209,25 @@ class WebPropertyController extends Controller
 
         return back()->with('success', 'Property marked as ' . ucfirst($nextStatus) . '.');
     }
+    public function editProfile(Request $request)
+    {
+        return view('profile.edit', ['user' => $request->user()]);
+    }
+    public function updateProfile(Request $request)
+    {
+        $validated = $request->validate([
+            'name'      => 'required|string|max:255',
+            'phone'     => 'required|string|max:20',
+            'whatsapp_number' => 'nullable|string|max:20',
+            'facebook'  => 'nullable|url|max:255',
+            'instagram' => 'nullable|url|max:255',
+            'tiktok'    => 'nullable|url|max:255',
+        ]);
+
+        $request->user()->update($validated);
+
+        return back()->with('success', ' Contact profile updated successfully');  
+    }
 
     public function showLogin()
     {

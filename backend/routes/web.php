@@ -24,5 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/properties/{property}', [WebPropertyController::class, 'update'])->name('properties.update');
     Route::patch('/properties/{property}/toggle-status', [WebPropertyController::class, 'toggleStatus'])->name('properties.toggleStatus');
     Route::delete('/properties/{property}', [WebPropertyController::class, 'destroy'])->name('properties.destroy');
+    Route::get('/profile/contact', [WebPropertyController::class, 'editProfile'])->name('profile.edit');
+    Route::put('/profile/contact', [WebPropertyController::class, 'updateProfile'])->name('profile.update');
     Route::delete('/property-images/{image}', [WebPropertyController::class, 'destroyImage'])->name('property-images.destroy');
 });
