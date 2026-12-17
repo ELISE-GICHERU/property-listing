@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Inquiry;
 use App\Models\Property;
 use App\Models\PropertyImage;
 use App\Models\User;
@@ -224,6 +225,50 @@ class WebPropertyController extends Controller
         }
 
         return back()->withErrors(['email' => 'Invalid email or password.']);
+    }
+
+    public function storeInquiry(Request $request, Property $property)
+    {
+        $validated = $request->validate([
+            'tenant_name'    =>'required|string|max:255',
+            'tenant_phone'   =>'required|string|max:20',
+            'preferred_date' =>'nullable|date',
+            'message'        =>'nullable|string|max:1000',
+        ]);
+
+        Inquiry::create([ 
+            'property_id'    => $property->id,
+            'user_id'        => $property->user_id,
+            'tenant_name'    => $validated['tenant_name'],
+            'tenant_phone'   => $validated['tenant_phone'],
+            'preferred_date' => $validated['preferred_date'],
+            'message'        => $validated['message'] ?? null,
+            'status'         => 'pending',
+        ]);
+
+        return back()->with('success', 'Inquiry request sent! The Lanlord will contact you shortly.');
+
+    }
+
+    public function inquiries(Request $request)
+    {
+        $inquiries = Inquiry::with('property') 
+        ->where('user_id', $request->user()->id)
+        ->latest()
+        ->get();
+
+        return view('inquiries.index', compact('inquiries'));
+    }
+
+    public function updateInquiryStatus(Request $request, Inquiry $inquiry)
+    {
+        if ($inquiry->user_id !== $request->user()->id) {
+            abort(403);
+        }
+        $next = $inquiry->status === 'pending' ? 'contacted' : 'pending';
+        $inquiry->update(['status' => $next]);
+
+        return back()->with('success', 'Inquiry marked as ' . ucfirst($next) . '.');
     }
 
     public function showRegister()

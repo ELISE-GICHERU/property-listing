@@ -63,6 +63,7 @@
                     <a href="{{ route('bookings.mine') }}" class="btn-link">Bookings</a>
                     <a href="{{ route('properties.create') }}" class="btn-primary">+ Post Property</a>
                     <a href="{{ route('profile.edit') }}" class="btn-link">Contact Settings</a>
+                    <a href="{{ route('inquiries.index') }}" class="btn-link">Inquaries</a>
                     <span>Hi, {{ auth()->user()->name }}</span>
                     <form action="{{ route('logout') }}" method="POST" style="display:inline;">
                         @csrf

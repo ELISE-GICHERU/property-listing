@@ -192,6 +192,45 @@
                 </div>
 @endif
 @endif
+
+<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:20px; margin-top:24px;">
+    <h3 style="margi:0 0 10px; color:#0f172a;">Schedule a Viewing</h3>
+
+    @if(session('success'))
+        <div classs="alert alert-success">{{ session('success') }}</div>
+    @endif
+    @if($errors->any())
+        <div class="alert alert-danger">
+            @foreach($errors->all() as $error)
+                <div>{{ $error }}</div>
+            @endforeach
+        </div>
+    @endif
+    <form action="{{ route('inquiries.store', $property) }}" method="POST">
+        @csrf
+        <div class="form-row form-group">
+            <div>
+                <label>Your Name</label>
+                <input type="text" name="tenant_name" value="{{ old('tenant_name') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number (e.g. 0712345678)</label>
+                <input type="text" name="tenant_phone" value="{{ old('tenant_phone') }}" required>
+            </div>
+
+        <div class="form-group">
+            <label>Preferred Viewing Date</label>
+            <input type="date" name="preferred_date" value="{{ old('preferred_date') }}">
+        </div>
+        <div class="form-group">
+            <label>Message (Optional)</label>
+            <textarea name="message" rows="3" placeholder="Any questions about water, security, or move-in dates?">{{ old('message') }}</textarea>
+        </div>
+        <button type="submit" class="btn-primary"> Request Viewing</button>
+
+    </form>
 </div>
+</div
 @endsection
 
