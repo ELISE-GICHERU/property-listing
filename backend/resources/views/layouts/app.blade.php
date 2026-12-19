@@ -102,10 +102,10 @@
             <div>
                 <div class="footer-title">Follow Us</div>
                 <div class="footer-links">
-                    <a href="https://facebook.com" target="_blank">Facebook (@kejafinder)</a>
-                    <a href="https://instagram.com" target="_blank">Instagram (@kejafinder)</a>
-                    <a href="https://x.com" target="_blank">X (Twitter) (@kejafinder)</a>
-                    <a href="https://tiktok.com" target="_blank">TikTok (@kejafinder)</a>
+                    <a href="https://facebook.com" target="_blank">Facebook (@kejafinder254)</a>
+                    <a href="https://instagram.com" target="_blank">Instagram (@kejafinder254)</a>
+                    <a href="https://x.com" target="_blank">X (Twitter) (@kejafinder254)</a>
+                    <a href="https://tiktok.com" target="_blank">TikTok (@kejafinder254)</a>
                 </div>
             </div>
         </div>

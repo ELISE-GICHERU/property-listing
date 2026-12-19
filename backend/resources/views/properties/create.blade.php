@@ -66,8 +66,8 @@
             <label>Pin Exact Location on Map (Click to drop pin)</label>
             <div id="picker-map" style="height:260px; border-radius:8px; border:1px solid #cbd5e1; margin-bottom:8px;"></div>
             <div class="form-row">
-                <input type="text" id="latitude" name="latitude" placeholder="Latitude (e.g. -0.3031)" readonly>
-                <input type="text" id="longitude" name="longitude" placeholder="Longitude (e.g. 36.0800)" readonly>
+                <input type="text" id="latitude" name="latitude" placeholder="Latitude (e.g. -0.3031)">
+                <input type="text" id="longitude" name="longitude" placeholder="Longitude (e.g. 36.0800)">
             </div>
         </div>
         <div class="form-group">
@@ -107,5 +107,21 @@
             marker = L.marker([lat, lng]).addTo(map);
         }
     });
+    function syncMapFromInputs() {
+        const lat = parseFloat(document.getElementById('latitude').value);
+        const lng = parseFloat(document.getElementById('longitude').value);
+        if (!isNaN(lat) && !isNaN(lng)) {
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng]).addTo(map);
+            }
+            map.setView([lat, lng], 15);
+        }
+
+    }
+    document.getElementById('latitude').addEventListener('change', syncMapFromInputs);
+    document.getElementById('longitude').addEventListener('change', syncMapFromInput);
+
 </script>
 @endsection

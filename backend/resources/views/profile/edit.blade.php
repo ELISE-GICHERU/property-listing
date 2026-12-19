@@ -2,7 +2,7 @@
 
 @section('content')
 <div style="form-card" style="max-width:650px; margin:30px auto;">
-    <h2>Lanlord Contact Settings</h2>
+    <h2>Landlord Contact Settings</h2>
 
     @if(session('success'))
         <div class="alert  alert-success">{{ session('success') }}</d>

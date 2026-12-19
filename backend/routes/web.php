@@ -31,5 +31,4 @@ Route::middleware('auth')->group(function () {
     Route::patch('/inquiries/{inquiry}/status', [WebPropertyController::class, 'updateInquiryStatus'])->name('inquiries.status');
 });
 
-    Route::post('/properties/{property}/inquiries', [WebPropertyController::class, 'StoreInquiry'])->name('inquiries.store');
-    Route::post('/properties/{property}/inquiries', [WebPropertyController::class, 'StoreInquiry'])->name('inquiries.store');
+    Route::post('/properties/{property}/inquiries', [WebPropertyController::class, 'storeInquiry'])->name('inquiries.store');
