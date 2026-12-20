@@ -39,7 +39,19 @@ class WebPropertyController extends Controller
             $query->where('price', '<=', $request->max_price);
         }
 
-        $properties = $query->latest()->get();
+        switch ($request->input('sort')) {
+            case 'price_asc':
+                $query->orderBy('price', 'asc');
+                break;
+            case 'price_desc':
+                $query->orderBy('price', 'desc');
+                break;
+            default:
+                 $query->latest();
+                 break;
+        }
+
+        $properties = $query->get();
 
         return view('properties.index', compact('properties'));
     }
