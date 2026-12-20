@@ -28,7 +28,8 @@
     <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Max Price (KES)">
     <select name="sort" onchange="this.form.submit()">
         <option value="newest" {{ request('sort') === 'newest' ? 'select' :'' }}>Newest First</option>
-        <option value="price_asc" {{ request('sort') === 'price_asc' ? 'selected' : ''}}>Price: High to Low</option>
+        <option value="price_asc" {{ request('sort') === 'price_asc' ? 'selected' : ''}}>Price:Low to High</option>
+        <option value="price_desc" {{ request('sort') === 'price_desc' ? 'selected' : '' }}>Price:High to Low</option>
     </select>
     <button type="submit" class="btn-primary">Search</button>
 </form>
