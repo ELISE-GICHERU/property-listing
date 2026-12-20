@@ -37,6 +37,20 @@
     </div>
 
     <p style="margin-bottom:20px; color:#334155;">{{ $property->description ?? 'No description provided.' }}</p>
+    
+    @if(!empty($property->amenities))
+        <div style="margin:18px 0;">
+            <h3 style="margin-bottom:10px; color:#0f172a;">Amenities & Utilities</h3>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                @foreach($property->amenities as $amenity)
+                    <span style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; padding:5px 12px; border-radius:999px; font-size:0.85rem; font-weight:600;">
+                           {{ $amenity }}
+                    </span>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
 
     @if($property->status === 'available')
         @if($property->type === 'airbnb')

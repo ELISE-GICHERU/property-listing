@@ -71,6 +71,19 @@
             </div>
         </div>
         <div class="form-group">
+            <label>Property Amenities</label>
+            <div style="display:grid; grid-template-columns:repeat(autofit, minmax(180px, 1fr)); gap:8px; margin-top:6px;">
+                @foreach(['24/7 Water', 'Prepaid KPLC Token', '24/7 Security', 'Parking', 'Wi-Fi Ready', 'Titled Floor'] as $amenity)
+                    <label style="display:flex; align-items:center; gap:8px; font-weight:normal; cursor:pointer;">
+                        <input type="checkbox" name="amenities[]" value="{{ $amenity }}" style="width:auto;"
+                             {{ in_array($amenity, old('amenities', [])) ? 'checked' : '' }}>
+                            {{ $amenity }}
+                        </label>
+                    @endforeach
+                </div>
+            </div>
+
+        <div class="form-group">
             <label>Property Photos (Multiple allowed)</label>
             <input type="file" name="images[]" multiple accept="image/*">
         </div>

@@ -25,6 +25,12 @@ class Property extends Model
         'status',
         'contact_number',
         'whatsapp_number',
+        'amenities'
+    
+    ];
+    protected $casts = [
+        'amenities'  => 'array',
+
     ];
 
     public function user()

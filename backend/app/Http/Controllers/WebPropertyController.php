@@ -129,7 +129,11 @@ class WebPropertyController extends Controller
             'bathrooms'   => 'required|integer|min:0',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpeg,png,jpg,webp|max:4096',
+            'amenities'   => 'nullable|array',
+            'amenities.*' => 'string',
         ]);
+
+        $validated['amenities'] = $request->input('amenities', []);
 
         $property = $request->user()->properties()->create($validated);
 
@@ -169,7 +173,11 @@ class WebPropertyController extends Controller
             'status'      => 'required|in:available,occupied,sold',
             'images'      => 'nullable|array',
             'images.*'    => 'image|mimes:jpeg,png,jpg,webp|max:4096',
+            'amenities'   => 'nullable|array',
+            'amenities.*' => 'string'
         ]);
+
+        $validated['amenities'] = $request->input('amenities', []);
 
         $property->update($validated);
 
