@@ -33,6 +33,16 @@
     </select>
     <button type="submit" class="btn-primary">Search</button>
 </form>
+<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;">
+    <a href="{{ route('home') }}" style="padding:6px 14px; border-radius:999px; font-size:0.85rem; font-weight:600; text-decoration:none; {{ !request('location') && !request('category') && !request('type') ? 'background:#0f172a; color:#fff;' : 'background:#e2ef0; color:#334155;' }}">ALL Homes</a>
+    <a href="{{ route('home', ['category' => 'studio']) }}" style="padding:6px 14px; border-radius:999px; font-size:0.85rem; font-weight:600; text-decoration:none; {{ request('category') === 'studio' ? 'background:#0f172a; color:#fff;': 'background:e2e8f0; color:#334155;' }}">Bedsitters / Studios</a>
+    <a href="{{ route('home', ['category' => '1-bedroom']) }}" style="padding:6px 14px; border-radius:999px; font-size:0.85rem; font-weight:600; text-decoration:none; {{ request('category') === '1-bedroom' ? 'background:0f172a; color:#fff;' : 'background:#e2e8f0; color:#334155;' }}">1-Bedroom</a>
+    <a href="{{ route('home', ['category' => '2-bedroom']) }}" style="padding:6px  14px; border-radius:99px; font-size:0.85rem; font-weight:600; text-decoration:none; {{request('category') === '2-bedroom' ? 'background:#0f172a; color:#fff;' : 'background:e2e8f0; color:#334155;' }}">2-Bedroom</a>
+    <a href="{{ route('home', ['type'     => 'airbnb']) }}" style="padding:6px 14px; border-radius:999px; font-size:0.85rem; font-weight:600; text-decoration:none; {{ request('type') === 'airnb' ? 'background:#0f172a; color:#fff;' : background:#e2e8f0; color:#334155;' }}">Airbnbs</a>
+    <a href="{{ route('home', ['location' => 'Shabab']) }}" style="padding:6px 14px; border-radius:999px; font-size:0.85rem; font-weight:600; text-decoration:none; {{ request('location) === 'Shabab' ? 'background:#0f172a; color:#fff;' :background:#e2e8f0; color:#334155;' }}">Shabab</a>
+    <a href="{{ route('home', ['location' => 'Milimani']) }}" style="padding:6px 14px; border-radius:999px; font-size 0.85em; font-weight:600; text-decoration:none; {{ request('location') === 'Milimani' ? 'background:#0f172a; color:#fff;' : 'background:#e2e8f0; color:334155;' }}">Milimani</a>
+    <a href="{{ route('home', ['location' => 'Pipeline']) }}" style="padding:6px 14px; border-radius:999px; font-size 0.85rem; font-weight:600; text-decoration:none; {{ request('location') === 'Pipeline' ? 'background:#0f172a; color:#fff;' : background:#e2e8f0; color:#334155;' }}">Pipeline</a>
+
 
 <div class="grid-cards">
     @forelse($properties as $property)
@@ -68,6 +78,15 @@
                     <a href="{{ route('properties.show', $property) }}" class="details-link">
                         {{ $property->type === 'airbnb' && $property->status === 'available' ? 'Book Stay →' : 'View Details →' }}
                     </a>
+
+                    @auth
+                        <form method="POST" action="{{ route('properties.toggleSave', $property) }}" style="display:inline;">
+                            @csrf
+                            <button type="submit" style="{{ route('properties.toggleSave', $property) }}" style="display:inline;">
+                                {{ auth()->user()->savedProperties->contains($property->id) ? '* Saved' : '*Save' }}
+                            </button>
+                        </form>
+                        @endauth
                 </div>
             </div>
         </div>

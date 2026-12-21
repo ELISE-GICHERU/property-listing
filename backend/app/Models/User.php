@@ -50,4 +50,9 @@ class User extends Authenticatable
         }
         return $digits;
     }
+
+    public function savedProperties()
+    {
+       return $this->belongsToMany(Property::class)->withTimestamps();
+    }
 }

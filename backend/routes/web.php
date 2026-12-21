@@ -29,6 +29,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/property-images/{image}', [WebPropertyController::class, 'destroyImage'])->name('property-images.destroy');
     Route::get('/inquiries', [WebPropertyController::class, 'inquiries'])->name('inquiries.index');
     Route::patch('/inquiries/{inquiry}/status', [WebPropertyController::class, 'updateInquiryStatus'])->name('inquiries.status');
+    Route::get('/saved-properties', [WebPropertyController::class, 'SavedProperties'])->name('properties.saved');
+    Route::post('/properties/{property}/toggle-save', [WebPropertyController::class, 'toggleSave'])->name('properties.toggleSave');
 });
 
     Route::post('/properties/{property}/inquiries', [WebPropertyController::class, 'storeInquiry'])->name('inquiries.store');
